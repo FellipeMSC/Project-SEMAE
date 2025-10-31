@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meus Pedidos</title>
+    <link rel="stylesheet" href="{% static 'produtos/pedidos_diretor.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Meus Pedidos de Solicitação</h1>
+
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <p>Acompanhe aqui o status de todos os seus pedidos.</p>
+        
+        <a href="{% url 'criar_pedido' %}" class="btn">Fazer Nova Solicitação</a>
+        <hr style="margin: 1em 0;">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nº do Pedido</th>
+                    <th>Data da Solicitação</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pedido in pedidos %}
+                <tr>
+                    <td>#{{ pedido.id }}</td>
+                    <td>{{ pedido.data_pedido|date:"d/m/Y H:i" }}</td>
+                    <td>{{ pedido.get_status_display }}</td>
+                    <td>
+                        <a href="{% url 'detalhe_pedido' pedido.id %}" class="btn">Ver / Editar</a>
+                        
+                        {% if pedido.status == 'PENDENTE' %}
+                            <form method="post" action="{% url 'excluir_pedido' pedido.id %}" style="display: inline; margin-left: 5px;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn" onclick="return confirm('Tem certeza que deseja excluir o pedido #{{ pedido.id }}?');">
+                                    Excluir
+                                </button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">Você ainda não fez nenhum pedido.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <br>
+        <a href="{% url 'menu_diretor' %}">Voltar ao Menu</a>
+    </div>
+</body>
+</html>

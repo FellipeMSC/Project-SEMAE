@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Página Inicial | Diretor - SEMAE</title>
+    <link rel="stylesheet" href="{% static 'usuarios/base.css' %}">
+    <link rel="stylesheet" href="{% static 'usuarios/menu_diretor.css' %}"> 
+</head>
+<body>
+    <h1>Página Inicial - Diretor</h1>
+    
+    {% if messages %}
+        <ul class="messages">
+            </ul>
+    {% endif %}
+    
+    <p class="saudacao">Bem-vindo(a), <strong>{{ user.username }}</strong>! Escolha uma opção abaixo:</p>
+    
+    <div class="menu-grid">
+        
+        <a href="{% url 'criar_pedido' %}" class="menu-card card-destaque">
+            <span class="card-icon">📝</span> <h2>Fazer Nova Solicitação de Pedido</h2>
+            <p>Inicie o processo para solicitar novos itens de estoque para sua escola.</p>
+        </a>
+        
+        <a href="{% url 'estoque_disponivel' %}" class="menu-card card-estoque">
+            <span class="card-icon">🔎</span> <h2>Ver Estoque Disponível</h2>
+            <p>Consulte a lista de produtos que podem ser solicitados ao almoxarifado.</p>
+        </a>
+
+        <a href="{% url 'meus_pedidos' %}" class="menu-card card-consulta">
+            <span class="card-icon">📦</span> <h2>Ver Meus Pedidos</h2>
+            <p>Acompanhe o status e histórico de todas as suas solicitações.</p>
+        </a>
+
+    </div>
+
+    <div class="menu-rodape">
+        <a href="{% url 'logout_usuario' %}" class="button-sair">Sair do Sistema</a>
+    </div>
+</body>
+</html>

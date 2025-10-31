@@ -1,0 +1,10 @@
+# Ignore virtual environment directories
+.venv/
+venv
+
+# Ignore Python virtual environment
+__pycache__/
+*.pyc
+
+# Ignore Local database
+db.slite3
